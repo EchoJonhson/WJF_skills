@@ -1,5 +1,7 @@
 # jianfang-wang-perspective
 
+![Visitors](https://visitor-badge.laobi.icu/badge?page_id=EchoJonhson.WJF_skills)
+
 王建方（Jianfang Wang）教授思维框架 Skill。纯 Markdown + JSON，无脚本、无依赖。
 
 安装后在对话中说「用王建方老师的视角」「王建方会怎么看」「按AMSC5738王老师思路」即可触发。
@@ -92,3 +94,9 @@ DeepSeek 本身不加载 Skill，通过它的 Anthropic 兼容接口驱动 Claud
 ## 更新
 
 在安装目录内执行 `git pull`。
+
+---
+
+## Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=EchoJonhson/WJF_skills&type=Date)](https://star-history.com/#EchoJonhson/WJF_skills&Date)
