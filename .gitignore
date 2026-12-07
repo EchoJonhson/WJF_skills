@@ -1,0 +1,43 @@
+# ---- OS / editor junk ----
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+.vscode/
+.idea/
+
+# ---- Python / tooling caches (in case helper scripts are added later) ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# ---- Secrets / local config: never commit ----
+.env
+.env.*
+*.key
+*.pem
+secrets*.json
+credentials*.json
+
+# ---- Raw course materials & large binaries (keep only distilled Markdown/JSON) ----
+*.pdf
+*.ppt
+*.pptx
+*.doc
+*.docx
+*.jpg
+*.jpeg
+*.png
+*.mp4
+*.zip
+*.tex
+
+# ---- Temp / scratch ----
+scratch/
+tmp/
+*.tmp
+*.log
+*.bak
