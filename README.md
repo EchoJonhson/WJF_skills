@@ -1,39 +1,94 @@
 # jianfang-wang-perspective
 
-王建方（Jianfang Wang）教授思维框架 Skill，适用于 Antigravity / Gemini 风格的 Agent。纯 Markdown + JSON，无脚本、无依赖、无需 API Key。
+王建方（Jianfang Wang）教授思维框架 Skill。纯 Markdown + JSON，无脚本、无依赖。
 
-## 安装（clone 即生效）
+安装后在对话中说「用王建方老师的视角」「王建方会怎么看」「按AMSC5738王老师思路」即可触发。
 
-Windows (PowerShell):
+---
+
+## Claude Code
+
+```bash
+# macOS / Linux
+git clone https://github.com/EchoJonhson/WJF_skills.git ~/.claude/skills/jianfang-wang-perspective
+```
+
+```powershell
+# Windows PowerShell
+git clone https://github.com/EchoJonhson/WJF_skills.git "$HOME\.claude\skills\jianfang-wang-perspective"
+```
+
+仅对某个项目生效：clone 到项目根目录的 `.claude/skills/jianfang-wang-perspective/`。重启 `claude` 后自动加载，也可输入 `/jianfang-wang-perspective` 手动调用。
+
+---
+
+## Gemini
+
+### Gemini CLI
+
+```bash
+# macOS / Linux
+git clone https://github.com/EchoJonhson/WJF_skills.git ~/.gemini/skills/jianfang-wang-perspective
+```
+
+```powershell
+# Windows PowerShell
+git clone https://github.com/EchoJonhson/WJF_skills.git "$HOME\.gemini\skills\jianfang-wang-perspective"
+```
+
+或直接：`gemini skills install https://github.com/EchoJonhson/WJF_skills`
+
+在会话中运行 `/skills reload`，再用 `/skills list` 确认已加载。首次触发时 CLI 会请求授权，同意即可。
+
+### Antigravity
 
 ```powershell
 git clone https://github.com/EchoJonhson/WJF_skills.git "$HOME\.gemini\config\skills\jianfang-wang-perspective"
 ```
 
-macOS / Linux:
+---
+
+## Codex
 
 ```bash
-git clone https://github.com/EchoJonhson/WJF_skills.git ~/.gemini/config/skills/jianfang-wang-perspective
+# macOS / Linux
+git clone https://github.com/EchoJonhson/WJF_skills.git ~/.agents/skills/jianfang-wang-perspective
 ```
 
-仅对某个项目生效：clone 到该项目的 `.agents/skills/jianfang-wang-perspective/`。
-
-更新：在上述目录内执行 `git pull`。
-
-## 触发方式
-
-对话中说「用王建方老师的视角」「王建方会怎么看」「按AMSC5738王老师思路」等。
-
-## 目录
-
-```text
-SKILL.md                         主入口（frontmatter: name / description）
-FIDELITY.md                      蒸馏保真度记录
-references/casebook.md           案例库 C01–C22
-references/voice.md              原话与语调样本
-references/exam-and-teaching-dna.md  AMSC5738 教学与出题体系
-references/research/             调研底稿
-references/sources/              原始摘录与 OpenAlex 发表数据
+```powershell
+# Windows PowerShell
+git clone https://github.com/EchoJonhson/WJF_skills.git "$HOME\.agents\skills\jianfang-wang-perspective"
 ```
 
-> 本 Skill 是基于公开资料与课程材料提炼的视角模拟，不代表王建方教授本人。
+仅对某个项目生效：clone 到仓库内的 `.agents/skills/jianfang-wang-perspective/`。重启 `codex` 后自动加载，也可输入 `$jianfang-wang-perspective` 或 `/skills` 显式调用。
+
+---
+
+## DeepSeek
+
+DeepSeek 本身不加载 Skill，通过它的 Anthropic 兼容接口驱动 Claude Code 使用：
+
+1. 按上面 **Claude Code** 一节把本仓库 clone 到 `~/.claude/skills/jianfang-wang-perspective`。
+2. 编辑 `~/.claude/settings.json`（Windows：`%USERPROFILE%\.claude\settings.json`）：
+
+```json
+{
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://api.deepseek.com/anthropic",
+    "ANTHROPIC_AUTH_TOKEN": "<你的 DeepSeek API Key>",
+    "ANTHROPIC_MODEL": "<DeepSeek 模型名>",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "<DeepSeek 轻量模型名>",
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"
+  }
+}
+```
+
+模型名以 DeepSeek 官方文档（https://api-docs.deepseek.com/）当前列出的为准；不要同时设置 `ANTHROPIC_API_KEY`。
+
+3. 运行 `claude`，即由 DeepSeek 模型调用本 Skill。
+
+---
+
+## 更新
+
+在安装目录内执行 `git pull`。
